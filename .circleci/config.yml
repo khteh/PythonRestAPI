@@ -61,7 +61,6 @@ jobs:
             sudo mkdir -p /etc
             sudo tee /etc/pythonrestapi_config.json > /dev/null \<<EOF
             {
-                    "ENVIRONMENT": "development",
                     "DEBUG": true,
                     "TESTING": true,
                     "LOGLEVEL": "DEBUG",
@@ -96,7 +95,7 @@ jobs:
           name: Create required log folders
           command: |
             sudo mkdir -p /var/log/pythonrestapi /var/log/hypercorn
-      - run: uv run pytest -v
+      - run: ENVIRONMENT=test uv run pytest -v
       - run:
           name: Build docker image
           command: |

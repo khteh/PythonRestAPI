@@ -25,7 +25,6 @@ class ConfigSingleton(type): # Inherit from "type" in order to gain access to me
 class Config:
     with open('/etc/pythonrestapi_config.json', 'r') as f:
         config = json.load(f)
-    environment = config["ENVIRONMENT"]
     LOGLEVEL = config['LOGLEVEL']
     SECRET_KEY = config["SECRET_KEY"] or "you-will-never-guess"
     JWT_SECRET_KEY = config["JWT_SECRET_KEY"] if "JWT_SECRET_KEY" in config and len(config["JWT_SECRET_KEY"]) >= 64 else secrets.token_hex(64)
@@ -43,7 +42,7 @@ class Config:
     The Hyphen-Minus Flag (-)
     When a formatted value is shorter than the specified field width, it’s usually right-justified in the field. The hyphen-minus (-) flag causes the value to be left-justified in the specified field instead.
     """
-    if environment == "development":
+    if os.environ.get('ENVIRONMENT') == "development" or os.environ.get('ENVIRONMENT') == "test":
         logging.basicConfig(filename='/var/log/pythonrestapi/log', filemode='w', format='%(asctime)s %(levelname)-8s %(message)s', level=LOGLEVEL, datefmt='%Y-%m-%d %H:%M:%S')
     else:
         logging.basicConfig(handlers=[
