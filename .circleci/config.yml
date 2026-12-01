@@ -66,6 +66,7 @@ jobs:
                     "LOGLEVEL": "DEBUG",
                     "SECRET_KEY": "PythonRestAPI",
                     "DB_HOST": "127.0.0.1",
+                    "DB_PORT": 5432,
                     "DB_DATABASE": "library",
                     "DB_MAX_CONNECTIONS": 10,
                     "UPLOADS_DEFAULT_DEST": "/var/uploads"

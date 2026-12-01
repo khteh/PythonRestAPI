@@ -23,7 +23,7 @@ dependencies = [
     "quart-uploads",
     "sqlalchemy[asyncio]",
     "psycopg[binary,pool]",
-    "marshmallow-sqlalchemy>=1.4.2",
+    "marshmallow-sqlalchemy",
 ]
 
 [dependency-groups]
